@@ -1,0 +1,40 @@
+# Scala/SBT
+target/
+dist/
+.cache
+.classpath
+.project
+.settings/
+*.class
+*.log
+*.jar
+*.jar.sha1
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# VS Code
+.vscode/
+*.swp
+*.swo
+*~
+
+# Spark temp files
+spark-temp/
+spark-warehouse/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.o
+*.so
+
+# Dependencies
+.ensime
+.ensime_cache/
