@@ -30,6 +30,8 @@ object Evaluator {
 
     // Evaluate each individual model
     val modelConfigs = Seq(
+      ("lag_1","Persistence"),
+      ("lag_48","Daily Persistence"),
       ("pred_lr",    "Linear Regression"),
       ("pred_rf",    "Random Forest"),
       ("pred_gbt",   "Gradient Boosted Trees"),

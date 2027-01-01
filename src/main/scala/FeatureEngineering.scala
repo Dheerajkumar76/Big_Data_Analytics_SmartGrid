@@ -14,7 +14,7 @@ object FeatureEngineering {
 
     // Rolling window for 24-hour average (48 half-hourly slots)
     val rollingWindow = windowSpec
-      .rowsBetween(-47, 0) // current row + previous 47 = 48 rows = 24 hours
+      .rowsBetween(-48, -1) // previous 48 rows = 24 hours, excludes the current row
 
     df
       // Lag features: previous readings as predictors

@@ -24,3 +24,19 @@ assembly / assemblyMergeStrategy := {
   case PathList("META-INF", _*)             => MergeStrategy.discard
   case _                                    => MergeStrategy.first
 }
+
+// Include "provided" Spark jars when using `sbt run`
+Compile / run := Defaults.runTask(
+  Compile / fullClasspath,
+  Compile / run / mainClass,
+  Compile / run / runner
+).evaluated
+
+// Run Spark in its own JVM with enough memory
+Compile / run / fork := true
+Compile / run / javaOptions ++= Seq("-Xmx4g") ++ Seq(
+  "java.lang", "java.lang.invoke", "java.lang.reflect", "java.io",
+  "java.net", "java.nio", "java.util", "java.util.concurrent",
+  "java.util.concurrent.atomic", "sun.nio.ch", "sun.nio.cs",
+  "sun.security.action", "sun.util.calendar"
+).map(p => s"--add-opens=java.base/$p=ALL-UNNAMED")

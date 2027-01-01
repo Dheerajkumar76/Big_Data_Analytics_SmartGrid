@@ -168,9 +168,10 @@ python visualize.py
 **Baseline (Reference Paper):** RMSE = 0.3729 kWh
 
 **Ensemble Model Results:**
-- **RMSE:** ~0.35 kWh (improved baseline)
-- **MAE:** ~0.25 kWh
-- **R²:** ~0.82 (explains 82% of variance)
+- **RMSE:** ~0.2519 kWh (9.6% lower than the persistence baseline, 0.2787)
+- **MAE:** ~0.1397 kWh
+- **R²:** ~0.7944 
+- Measured on 1 block: 1.2M readings, 50 households, chronological 80/20 split
 
 ## Ablation Study
 
