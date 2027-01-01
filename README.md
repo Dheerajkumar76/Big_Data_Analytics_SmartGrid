@@ -1,10 +1,10 @@
 # Smart Grid Spark - Energy Consumption Analysis & Anomaly Detection
 
-A Big Data analytics project using Apache Spark to predict household energy consumption and detect anomalies from 167M+ smart meter readings. Implements an ensemble ML approach combining Linear Regression, Random Forest, and Gradient Boosting Trees.
+A Big Data analytics project using Apache Spark to predict household energy consumption and detect anomalies from smart meter readings. Implements an ensemble ML approach combining Linear Regression, Random Forest, and Gradient Boosting Trees.
 
 ## Project Overview
 
-**Dataset:** UK-DALE halfhourly smart meter data (112 CSV files, ~167M rows)
+**Dataset:** Low Carbon London halfhourly smart meter data (112 CSV files, ~167M rows)
 - 5,567 London households
 - January 2012 - December 2014
 - Half-hourly energy consumption readings (kWh)
@@ -50,7 +50,7 @@ visualize.py (7 publication-quality plots)
 |-------|------|-----------------|------|
 | Linear Regression | Baseline | maxIter=100, regParam=0.01 | Interpretable baseline |
 | Random Forest | Ensemble | 100 trees, depth=10 | Non-linear patterns |
-| Gradient Boosting | Sequential | 50 iterations, depth=6 | Best overall accuracy |
+| Gradient Boosting | Sequential | 50 iterations, depth=6 | Captures non-linear patterns |
 | **Weighted Ensemble** | **Meta** | **0.5 GBT + 0.35 RF + 0.15 LR** | **Final predictions** |
 
 ### Anomaly Detection
@@ -176,9 +176,9 @@ python visualize.py
 ## Ablation Study
 
 Demonstrates that ensemble outperforms individual models:
-- Linear Regression: High bias (poor fit)
+- Linear Regression: Best single model by RMSE(0.2527)
 - Random Forest: Good but high variance
-- Gradient Boosting: Best individual, but ensemble provides stability
+- Gradient Boosting: rmse 0.2556, slightly behind the other two
 - **Weighted Ensemble: Best overall** (combines strengths)
 
 ## Data Flow
@@ -237,7 +237,7 @@ spark.local.dir = "g:/spark-temp"      // Temp/shuffle storage
 
 **FeatureEngineering.scala:**
 ```scala
-rollingWindow = -47 to 0               // 24-hour rolling window
+rollingWindow = -48 to -1               // 24-hour rolling window
 lag columns = [1, 2, 48, 336]          // Half-hour, yesterday, last week
 ```
 
